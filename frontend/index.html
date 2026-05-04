@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecideAI — Smart Decisions, Not Just Answers</title>
+  <meta name="description" content="DecideAI turns your messy questions into clear, data-backed decisions using a tiny AI model + real-time web data. Powered by Qwen 1.8B — Tier 1 Garage Inference." />
+  <meta property="og:title" content="DecideAI — Smart Decisions, Not Just Answers" />
+  <meta property="og:description" content="Constraint-aware decision engine. Not a chatbot. Real-time web data. Deterministic scoring. Qwen 1.8B." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       GLOBAL HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo-home" aria-label="Go to home page">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">DecideAI</span>
+        <span class="logo-badge">Qwen 1.8B · Tier 1</span>
+      </a>
+      <nav class="header-nav" role="navigation">
+        <a href="#" class="nav-link" id="nav-home">Home</a>
+        <a href="#" class="nav-link" id="nav-dashboard">Dashboard</a>
+        <button class="nav-cta" id="header-try-btn">Try Now →</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE: LANDING
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          GARAGE_INFERENCE 2026 · Tier 1 Submission
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          DecideAI –<br/>
+          <span class="gradient-text">Smart Decisions,</span><br/>
+          Not Just Answers
+        </h1>
+
+        <p class="hero-subtitle">
+          Turn messy questions into clear, data-backed decisions<br class="hero-br"/>
+          using a <strong>tiny AI model</strong> and real-time web intelligence.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-try-btn">
+            <span>Try Now</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <a href="#how-it-works" class="btn-ghost">See How It Works ↓</a>
+        </div>
+
+        <!-- Quick example chips on hero -->
+        <div class="hero-examples">
+          <span class="hero-example-label">Try asking:</span>
+          <button class="hero-chip" id="hero-chip-1" data-query="Gift for father age 60 under ₹20K">Gift for father age 60 under ₹20K</button>
+          <button class="hero-chip" id="hero-chip-2" data-query="Best laptop for coding under ₹70K">Best laptop for coding under ₹70K</button>
+          <button class="hero-chip" id="hero-chip-3" data-query="Which course should I take for DevOps?">Which course for DevOps?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How It Works ──────────────────────────────────────── -->
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="section-inner">
+        <div class="section-eyebrow">The Pipeline</div>
+        <h2 class="section-heading" id="how-heading">How It Works</h2>
+        <p class="section-sub">A deterministic, engineered pipeline — not a black-box LLM prompt.</p>
+
+        <div class="pipeline-flow" role="list">
+          <div class="flow-step" role="listitem">
+            <div class="flow-icon">💬</div>
+            <div class="flow-label">User Query</div>
+            <div class="flow-desc">Natural language input with real constraints</div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step" role="listitem">
+            <div class="flow-icon">🔍</div>
+            <div class="flow-label">Constraint Extraction</div>
+            <div class="flow-desc">Regex + rules parse budget, category, user type</div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step" role="listitem">
+            <div class="flow-icon">🌐</div>
+            <div class="flow-label">Web Search</div>
+            <div class="flow-desc">SERPER API fetches real-time product data</div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step" role="listitem">
+            <div class="flow-icon">⚖️</div>
+            <div class="flow-label">Decision Engine</div>
+            <div class="flow-desc">Deterministic math scores every option</div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step flow-step--highlight" role="listitem">
+            <div class="flow-icon">✅</div>
+            <div class="flow-label">Final Answer</div>
+            <div class="flow-desc">Best pick + alternatives + sources + confidence</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Why This Is Different ─────────────────────────────── -->
+    <section class="section section--alt" id="why-different" aria-labelledby="why-heading">
+      <div class="section-inner">
+        <div class="section-eyebrow">The Differentiator</div>
+        <h2 class="section-heading" id="why-heading">Why This Is Different</h2>
+        <p class="section-sub">This is not a chatbot. It's a decision system.</p>
+
+        <div class="diff-grid">
+          <div class="diff-card diff-card--no">
+            <div class="diff-card-icon">🤖</div>
+            <h3 class="diff-card-title">Not a Chatbot</h3>
+            <p class="diff-card-body">No open-ended conversation. Every query is parsed into structured constraints and run through a deterministic decision pipeline.</p>
+          </div>
+          <div class="diff-card diff-card--yes">
+            <div class="diff-card-icon">🌐</div>
+            <h3 class="diff-card-title">Real-Time Web Data</h3>
+            <p class="diff-card-body">Uses SERPER API to fetch live search results. Decisions are based on current prices and real product data — not stale training data.</p>
+          </div>
+          <div class="diff-card diff-card--yes">
+            <div class="diff-card-icon">📐</div>
+            <h3 class="diff-card-title">Computed, Not Guessed</h3>
+            <p class="diff-card-body">A weighted scoring model (budget fit 40%, relevance 30%, source quality 20%, consistency 10%) produces every ranking. Math, not vibes.</p>
+          </div>
+          <div class="diff-card diff-card--yes">
+            <div class="diff-card-icon">⚡</div>
+            <h3 class="diff-card-title">Tiny Model, Big System</h3>
+            <p class="diff-card-body">Qwen 1.8B is used only to format the explanation. The intelligence comes from the pipeline — not the LLM's parameters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Hackathon Alignment ───────────────────────────────── -->
+    <section class="section" id="hackathon-align" aria-labelledby="hack-heading">
+      <div class="section-inner">
+        <div class="section-eyebrow">GARAGE_INFERENCE 2026</div>
+        <h2 class="section-heading" id="hack-heading">Built for the Hackathon Theme</h2>
+        <p class="section-sub">"Weak model, strong system" — engineered to the extreme.</p>
+
+        <div class="hack-grid">
+          <div class="hack-stat">
+            <div class="hack-stat-value gradient-text">1.7B</div>
+            <div class="hack-stat-label">Model Parameters (Qwen — Tier 1)</div>
+          </div>
+          <div class="hack-stat">
+            <div class="hack-stat-value gradient-text">0%</div>
+            <div class="hack-stat-label">LLM involvement in ranking decisions</div>
+          </div>
+          <div class="hack-stat">
+            <div class="hack-stat-value gradient-text">8</div>
+            <div class="hack-stat-label">Pipeline steps, all deterministic</div>
+          </div>
+          <div class="hack-stat">
+            <div class="hack-stat-value gradient-text">Local</div>
+            <div class="hack-stat-label">Runs entirely on your machine via Ollama</div>
+          </div>
+        </div>
+
+        <div class="hack-chips">
+          <span class="hack-chip hack-chip--blue">Built on Qwen 1.8B (Tier 1)</span>
+          <span class="hack-chip hack-chip--green">Engineered pipeline replaces large model reasoning</span>
+          <span class="hack-chip hack-chip--amber">Low cost · Runs locally · No GPU required</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Example Queries CTA ──────────────────────────────── -->
+    <section class="section section--alt" id="examples-section" aria-labelledby="examples-heading">
+      <div class="section-inner section-inner--center">
+        <div class="section-eyebrow">See It In Action</div>
+        <h2 class="section-heading" id="examples-heading">Try One of These</h2>
+        <p class="section-sub">Click any card to instantly run that query on the dashboard.</p>
+
+        <div class="example-grid">
+          <button class="example-card" id="ex-card-1" data-query="Gift for father age 60 under ₹20K">
+            <div class="example-card-icon">🎁</div>
+            <div class="example-card-query">"Gift for father age 60 under ₹20K"</div>
+            <div class="example-card-meta">Budget · Gift · Elderly user</div>
+            <div class="example-card-cta">Decide →</div>
+          </button>
+          <button class="example-card" id="ex-card-2" data-query="Best laptop for coding under ₹70K">
+            <div class="example-card-icon">💻</div>
+            <div class="example-card-query">"Best laptop for coding under ₹70K"</div>
+            <div class="example-card-meta">Budget · Tech · Developer</div>
+            <div class="example-card-cta">Decide →</div>
+          </button>
+          <button class="example-card" id="ex-card-3" data-query="Which course should I take for DevOps?">
+            <div class="example-card-icon">🎓</div>
+            <div class="example-card-query">"Which course should I take for DevOps?"</div>
+            <div class="example-card-meta">Education · Career · Comparison</div>
+            <div class="example-card-cta">Decide →</div>
+          </button>
+        </div>
+
+        <button class="btn-primary btn-large" id="landing-cta-btn">
+          <span>Get Your Decision</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Footer ────────────────────────────────────────────── -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">DecideAI</span>
+        </div>
+        <p class="footer-tagline">GARAGE_INFERENCE 2026 · Model: <code>qwen:1.8b</code> · Tier 1 · LLM is only the explainer</p>
+      </div>
+    </footer>
+  </div><!-- /#page-home -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE: DASHBOARD
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="page-dashboard" class="page" role="main">
+
+    <div class="dashboard-layout">
+
+      <!-- ── Left / Input Column ─────────────────────────────── -->
+      <aside class="dash-sidebar">
+        <div class="dash-sidebar-inner">
+          <div class="dash-brand">
+            <span class="dash-brand-icon">⚡</span>
+            <div>
+              <div class="dash-brand-title">DecideAI</div>
+              <div class="dash-brand-sub">Decision Engine</div>
+            </div>
+          </div>
+
+          <!-- Status indicator -->
+          <div class="dash-status-row">
+            <span class="dash-status-dot" id="status-dot"></span>
+            <span class="dash-status-label" id="status-label">Ready</span>
+          </div>
+
+          <!-- Input form -->
+          <form id="query-form" class="dash-form" autocomplete="off">
+            <label for="query-input" class="dash-form-label">Your question</label>
+            <textarea
+              id="query-input"
+              class="dash-textarea"
+              placeholder='e.g., Gift for father age 60 under ₹20K'
+              maxlength="300"
+              rows="3"
+              required
+              aria-label="Enter your decision query"
+            ></textarea>
+            <button type="submit" id="submit-btn" class="btn-primary btn-full">
+              <span id="btn-text">Get Decision</span>
+              <span class="btn-arrow" id="btn-arrow">→</span>
+            </button>
+          </form>
+
+          <!-- Example chips -->
+          <div class="dash-examples">
+            <div class="dash-examples-label">Quick examples</div>
+            <button class="dash-chip" id="chip-1" data-query="Gift for father age 60 under ₹20K">🎁 Gift ₹20K</button>
+            <button class="dash-chip" id="chip-2" data-query="Best laptop for coding under ₹70K">💻 Laptop ₹70K</button>
+            <button class="dash-chip" id="chip-3" data-query="Best gaming phone under 30K">🎮 Gaming Phone</button>
+            <button class="dash-chip" id="chip-4" data-query="Wireless headphones under ₹5000">🎧 Headphones ₹5K</button>
+            <button class="dash-chip" id="chip-5" data-query="Which course should I take for DevOps?">🎓 DevOps Course</button>
+          </div>
+
+          <!-- Model info badge -->
+          <div class="dash-model-info">
+            <div class="model-info-row">
+              <span class="model-dot"></span>
+              <span class="model-info-label">Qwen 1.8B via Ollama</span>
+            </div>
+            <div class="model-info-row">
+              <span class="model-dot model-dot--green"></span>
+              <span class="model-info-label">SERPER real-time search</span>
+            </div>
+            <div class="model-info-row">
+              <span class="model-dot model-dot--amber"></span>
+              <span class="model-info-label">Deterministic scoring engine</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Right / Output Column ────────────────────────────── -->
+      <main class="dash-main" id="dash-main">
+
+        <!-- Empty State -->
+        <div class="dash-empty" id="dash-empty">
+          <div class="dash-empty-icon">🧠</div>
+          <h2 class="dash-empty-title">Ask Your First Question</h2>
+          <p class="dash-empty-sub">Type a decision query on the left and click <strong>Get Decision</strong>.<br/>The engine will analyze real web data and score your options.</p>
+          <div class="dash-empty-chips">
+            <button class="dash-chip" id="empty-chip-1" data-query="Gift for father age 60 under ₹20K">🎁 Gift for father ₹20K</button>
+            <button class="dash-chip" id="empty-chip-2" data-query="Best laptop for coding under ₹70K">💻 Laptop for coding ₹70K</button>
+            <button class="dash-chip" id="empty-chip-3" data-query="Which course should I take for DevOps?">🎓 Course for DevOps</button>
+          </div>
+        </div>
+
+        <!-- Loading / Pipeline State -->
+        <div class="dash-pipeline" id="dash-pipeline" style="display:none" role="status" aria-live="polite">
+          <div class="pipeline-header">
+            <div class="pipeline-title">
+              <div class="pipeline-spinner" aria-hidden="true"></div>
+              Analyzing your query…
+            </div>
+            <div class="pipeline-query-preview" id="pipeline-query-preview"></div>
+          </div>
+
+          <div class="pipeline-steps-list" id="pipeline-steps" role="list">
+            <div class="pipe-step" id="step-constraint_extraction" data-step="constraint_extraction" role="listitem">
+              <div class="pipe-step-icon">🔍</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Extracting Constraints</div>
+                <div class="pipe-step-detail" id="detail-constraint_extraction">Parsing budget, category, user type…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-query_expansion" data-step="query_expansion" role="listitem">
+              <div class="pipe-step-icon">📝</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Query Expansion</div>
+                <div class="pipe-step-detail" id="detail-query_expansion">Generating targeted search queries…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-web_search" data-step="web_search" role="listitem">
+              <div class="pipe-step-icon">🌐</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Searching the Web</div>
+                <div class="pipe-step-detail" id="detail-web_search">Fetching real-time results via SERPER…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-data_structuring" data-step="data_structuring" role="listitem">
+              <div class="pipe-step-icon">🏗️</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Structuring Data</div>
+                <div class="pipe-step-detail" id="detail-data_structuring">Extracting products &amp; prices…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-validation" data-step="validation" role="listitem">
+              <div class="pipe-step-icon">✅</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Validating Options</div>
+                <div class="pipe-step-detail" id="detail-validation">Enforcing hard constraints…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-decision_engine" data-step="decision_engine" role="listitem">
+              <div class="pipe-step-icon">⚖️</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Running Decision Engine</div>
+                <div class="pipe-step-detail" id="detail-decision_engine">Scoring: budget fit + relevance + sources…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+            <div class="pipe-step" id="step-llm_explanation" data-step="llm_explanation" role="listitem">
+              <div class="pipe-step-icon">🤖</div>
+              <div class="pipe-step-body">
+                <div class="pipe-step-name">Generating Explanation <span class="llm-tag">Qwen 1.8B</span></div>
+                <div class="pipe-step-detail" id="detail-llm_explanation">Model formats the explanation…</div>
+              </div>
+              <div class="pipe-step-status" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results State -->
+        <div class="dash-results" id="dash-results" style="display:none">
+
+          <!-- Best Pick -->
+          <div class="result-best-card" id="result-best-card">
+            <div class="result-best-header">
+              <div class="result-best-badges">
+                <span class="badge badge--best">⭐ Best Pick</span>
+                <span class="badge badge--rank" id="result-budget-badge"></span>
+              </div>
+              <div class="confidence-block">
+                <div class="confidence-label">Confidence Score</div>
+                <div class="confidence-ring-wrap">
+                  <svg class="confidence-ring" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                    <circle class="ring-fill" id="ring-fill" cx="32" cy="32" r="26"/>
+                  </svg>
+                  <div class="confidence-ring-value" id="ring-value">—</div>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="result-product-name" id="result-best-name">—</h2>
+            <div class="result-meta-row" id="result-meta-row"></div>
+
+            <div class="result-score-bars" id="result-score-bars"></div>
+
+            <div class="result-explanation" id="result-explanation"></div>
+            <div class="result-why-best" id="result-why-best"></div>
+          </div>
+
+          <!-- Alternatives -->
+          <div class="result-section" id="result-alternatives-wrap" style="display:none">
+            <h3 class="result-section-title">
+              <span class="section-title-icon">🔄</span>
+              Alternatives Considered
+            </h3>
+            <div class="alt-cards-grid" id="alt-cards-grid"></div>
+          </div>
+
+          <!-- Why Not Others -->
+          <div class="result-section" id="result-why-not-wrap" style="display:none">
+            <h3 class="result-section-title">
+              <span class="section-title-icon">❌</span>
+              Why Not The Others?
+            </h3>
+            <ul class="why-not-list" id="why-not-list" role="list"></ul>
+          </div>
+
+          <!-- Sources -->
+          <div class="result-section" id="result-sources-wrap" style="display:none">
+            <h3 class="result-section-title">
+              <span class="section-title-icon">🔗</span>
+              Sources
+            </h3>
+            <div class="sources-grid" id="sources-grid"></div>
+          </div>
+
+          <!-- Pipeline Metadata -->
+          <div class="result-meta-footer" id="result-meta-footer"></div>
+
+          <!-- New query action -->
+          <div class="result-actions">
+            <button class="btn-ghost-sm" id="new-query-btn">← Try Another Query</button>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div class="dash-error" id="dash-error" style="display:none" role="alert">
+          <div class="error-icon-wrap">⚠️</div>
+          <h3 class="error-title">Something Went Wrong</h3>
+          <p class="error-body" id="error-body">An unexpected error occurred.</p>
+          <button class="btn-primary" id="error-retry-btn">Try Again</button>
+        </div>
+
+      </main>
+    </div><!-- /.dashboard-layout -->
+  </div><!-- /#page-dashboard -->
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
